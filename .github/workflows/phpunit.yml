@@ -13,14 +13,13 @@ jobs:
           access_token: ${{ github.token }}
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: publicala/php-ci-static@v1
         with:
           php-version: '8.3'
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, gd, exif, imagick, bcmath
           coverage: xdebug
 
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Install Composer dependencies
         run: composer install
